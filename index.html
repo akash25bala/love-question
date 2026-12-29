@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    width: 90%;
+    max-width: 430px;
+    padding: 40px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #ff477e;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 65px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    font-size: 17px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#yes {
+    background: #ff477e;
+    color: white;
+}
+
+#no {
+    background: #eeeeee;
+    color: #555;
+    transition: left 0.15s, top 0.15s;
+}
+
+#no.running {
+    position: fixed;
+    z-index: 10;
+}
+
+#success {
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card" id="mainCard">
+
+    <div class="emoji" id="mainEmoji">🥺❤️</div>
+
+    <div id="question">
+        <h1>Hey Beautiful! ❤️</h1>
+        <p>
+            I have a very important question for you...
+            <br><br>
+            Do you love me? 🥹
+        </p>
+
+        <div class="buttons">
+            <button id="yes" onclick="sayYes()">YES ❤️</button>
+            <button id="no">NO 💔</button>
+        </div>
+    </div>
+
+    <div id="success">
+        <h1>YAYYYYY! 🥰</h1>
+        <p>
+            Thank you for loving me! ❤️
+            <br><br>
+            I knew it! 😂
+            <br><br>
+            You just made me the happiest
+            person in the world.
+            <br><br>
+            I love you more than words can say.
+            <br><br>
+            Now you're stuck with me forever! 😘
+        </p>
+        <div style="font-size:50px;">💑❤️🥰</div>
+    </div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveNo() {
+    noBtn.classList.add("running");
+
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * (maxX - padding) + padding;
+    const y = Math.random() * (maxY - padding) + padding;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Runs away when she tries to hover or touch NO
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNo();
+});
+
+noBtn.addEventListener("click", moveNo);
+
+function sayYes() {
+    document.getElementById("question").style.display = "none";
+    document.getElementById("success").style.display = "block";
+    document.getElementById("mainEmoji").innerHTML = "😍💖";
+
+    noBtn.style.display = "none";
+
+    // Create floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = ["❤️","💕","💖","💗","💘"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
